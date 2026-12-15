@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Mouhamadou Moustapha Diagne</title>
+<meta name="claude:search" content="Portfolio minimaliste d'un élève ingénieur en génie civil, en trois sections plein écran qui défilent de haut en bas : présentation, projets, contact. Les projets glissent horizontalement en cartes et s'ouvrent en détail avec leurs résultats. Fond blanc, typographie large, accent latérite et animations d'entrée douces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141619,#eceae6);--mute:light-dark(#6a6d72,#9d9c98);--soft:light-dark(#f1efeb,#1c1e21);--line:light-dark(#e2dfd9,#2e3135);--acc:light-dark(#c94b22,#f07a4f);--h:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pg{min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:88px clamp(20px,6vw,80px) 56px;position:relative}
+.in>*{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.pg.on .in>*{opacity:1;transform:none}
+.pg.on .in>*:nth-child(2){transition-delay:.12s}.pg.on .in>*:nth-child(3){transition-delay:.24s}.pg.on .in>*:nth-child(4){transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.in>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,6vw,80px);pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none;font-family:var(--h);font-weight:800;font-size:17px}
+.dots{position:fixed;right:clamp(10px,2.5vw,32px);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:4px}
+.dots a{display:grid;place-items:center;width:44px;height:44px}
+.dots a::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .4s}
+.dots a.cur::before{background:var(--acc);height:26px;border-radius:5px}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--acc);width:0;z-index:30;transition:width .15s linear}
+</style>
+<div class="prog" id="prog"></div>
+<div class="bar"><a href="#moi">M. M. Diagne</a></div>
+<nav class="dots" aria-label="Sections"><a href="#moi" aria-label="Présentation"></a><a href="#projets" aria-label="Projets"></a><a href="#contact" aria-label="Contact"></a></nav>
+
+<style>
+#moi .in{max-width:1100px}
+.kick{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:18px}
+#moi h1{font-size:clamp(44px,8.5vw,112px);font-weight:800}
+#moi h1 span{display:block;color:var(--mute);font-weight:600}
+#moi p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em;margin:28px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.chips span{padding:8px 16px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+.down{position:absolute;bottom:28px;left:50%;translate:-50% 0;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;color:var(--mute)}
+.down::after{content:'';width:2px;height:28px;background:currentColor;animation:dn 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes dn{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.orb{position:absolute;right:-12vw;top:12vh;width:min(48vw,560px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);pointer-events:none;animation:sp 40s linear infinite}
+.orb::after{content:'';position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+@keyframes sp{to{rotate:360deg}}
+@media(max-width:700px){.orb{opacity:.5}}
+</style>
+<section class="pg" id="moi">
+<div class="orb" aria-hidden="true"></div>
+<div class="in">
+<div class="kick">Portfolio · Génie civil</div>
+<h1>Mouhamadou Moustapha Diagne<span>Élève ingénieur en génie civil.</span></h1>
+<p>Structures en béton armé, réseaux d'eau potable et énergie du bâtiment. Formé en physique à Fès, en dernière année du DIT génie civil à l'École Supérieure Polytechnique de Dakar.</p>
+<div class="chips"><span>Robot · CBS · Eurocodes</span><span>EPANET</span><span>Revit</span><span>Batipei · RETScreen</span><span>Python</span></div>
+</div>
+<a class="down" href="#projets" aria-label="Voir les projets"></a>
+</section>
+
+<style>
+#projets{background:var(--soft);padding-right:0;padding-left:0}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 clamp(20px,6vw,80px);margin-bottom:28px}
+.ph h2{font-size:clamp(36px,5.5vw,72px);font-weight:800}
+.nb{display:flex;gap:8px;margin-right:clamp(40px,5vw,60px)}
+.nb button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px;transition:background .25s,color .25s}
+.nb button:hover{background:var(--ink);color:var(--bg)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px clamp(20px,6vw,80px) 24px;scrollbar-width:none;scroll-padding-inline:clamp(20px,6vw,80px)}
+.track::-webkit-scrollbar{display:none}
+.card{all:unset;box-sizing:border-box;flex:0 0 min(78vw,380px);scroll-snap-align:start;background:var(--bg);border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px -24px rgb(0 0 0/.35)}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.art{aspect-ratio:4/3;background:#1b2329;color:#e9e6e0;display:grid;place-items:center;overflow:hidden}
+.art svg{width:82%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art svg{transform:scale(1.07)}
+.cb{padding:20px 22px 24px}
+.cb small{color:var(--acc);font-weight:600;font-size:13px}
+.cb h3{font-size:21px;font-weight:800;margin:6px 0 8px}
+.cb p{margin:0;color:var(--mute);font-size:15px}
+.n{font-family:var(--h);font-weight:800}
+</style>
+<section class="pg" id="projets">
+<div class="in">
+<div class="ph"><h2>Projets</h2><div class="nb"><button id="pl" aria-label="Projet précédent">←</button><button id="pr" aria-label="Projet suivant">→</button></div></div>
+<div class="track" id="track"></div>
+</div>
+</section>
+
+<style>
+#contact .in{max-width:1000px}
+#contact h2{font-size:clamp(44px,8vw,104px);font-weight:800}
+#contact h2 span{color:var(--acc)}
+#contact p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:24px 0 36px}
+.links{display:grid;gap:0;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(18px,2.2vw,26px);font-family:var(--h);font-weight:600;transition:padding .35s,color .35s}
+.links a::after{content:'→';transition:transform .35s}
+.links a:hover{padding-left:16px;color:var(--acc)}.links a:hover::after{transform:translateX(6px)}
+.links small{font-family:'Inter',sans-serif;font-weight:400;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.foot{position:absolute;bottom:24px;left:clamp(20px,6vw,80px);font-size:13px;color:var(--mute)}
+</style>
+<section class="pg" id="contact">
+<div class="in">
+<div class="kick">Contact</div>
+<h2>Construisons<br>la suite<span>.</span></h2>
+<p>Candidat en cycle ingénieur et en master de génie civil pour la rentrée 2027.</p>
+<div class="links">
+<a href="mailto:diagnemoustapha168@gmail.com"><span>E-mail <small>diagnemoustapha168@gmail.com</small></span></a>
+<a href="https://www.linkedin.com/in/mouhamadou-moustapha-diagne25"><span>LinkedIn <small>linkedin.com/in/mouhamadou-moustapha-diagne25</small></span></a>
+</div>
+</div>
+<div class="foot">© 2026 Mouhamadou Moustapha Diagne</div>
+</section>
+
+<style>
+.pv{position:fixed;inset:0;z-index:50;visibility:hidden}
+.veil{position:absolute;inset:0;background:rgb(10 12 14/.45);opacity:0;transition:opacity .45s}
+.sheet{position:absolute;inset:0;margin-left:auto;width:min(820px,100%);background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.pv.open{visibility:visible}.pv.open .veil{opacity:1}.pv.open .sheet{transform:none}
+.sb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:14px clamp(20px,5vw,48px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.sb div{display:flex;gap:8px}
+.ib{min-width:44px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;font-weight:600}
+.ib:hover{border-color:var(--ink)}
+.dart{background:#1b2329;color:#e9e6e0;display:grid;place-items:center;padding:24px 0}
+.dart svg{width:min(480px,80%)}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.card:hover .art img{transform:scale(1.07)}
+.fig{margin:0 0 8px}.fig img{display:block;width:100%;height:auto;border-radius:14px}.fig figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.dimg{margin:0;background:#1b2329}.dimg img{display:block;width:100%;height:auto}.dimg figcaption{padding:8px clamp(20px,5vw,48px);font-size:13px;color:#a9b2b7}
+.db{padding:28px clamp(20px,5vw,48px) 64px}
+.db small{color:var(--acc);font-weight:600}
+.db h2{font-size:clamp(30px,4.5vw,46px);font-weight:800;margin:8px 0 14px}
+.db .lead{font-size:18px;color:var(--mute);margin:0 0 28px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;margin-bottom:32px;border-top:1px solid var(--line);padding-top:24px}
+.kpi b{display:block;font-family:var(--h);font-size:32px;font-weight:800;line-height:1.1}
+.kpi div:last-child b{color:var(--acc)}
+.kpi span{font-size:14px;color:var(--mute)}
+.db h3{font-size:19px;margin:28px 0 10px}
+.db ul{padding-left:20px;margin:0}.db li{margin-bottom:6px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:14px;margin-bottom:10px}
+.br .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.br .t i{display:block;height:100%;width:0;background:var(--ink);border-radius:5px;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .4s}
+.br .t i.a{background:var(--acc)}.br b{text-align:right}
+.tl{display:flex;gap:8px;flex-wrap:wrap}.tl i{font-style:normal;padding:6px 14px;border-radius:999px;background:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--acc);padding-left:12px;margin-top:28px}
+</style>
+<div class="pv" id="pv" aria-hidden="true"><div class="veil" id="veil"></div>
+<article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">
+<div class="sb"><button class="ib" id="cl">Fermer</button><div><button class="ib" id="dp" aria-label="Projet précédent">←</button><button class="ib" id="dn" aria-label="Projet suivant">→</button></div></div>
+<div id="det"></div></article></div>
+
+<script>
+{
+const ic={
+beton:`<svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 190h260M50 190V50h220v140" opacity=".5"/><path d="M50 120h220M50 50h220"/>${[50,123,196,270].map(x=>`<rect x="${x-6}" y="44" width="12" height="146" fill="#f07a4f" stroke="none"/>`).join('')}<path d="M70 140h180M70 148h180" stroke="#f07a4f" stroke-dasharray="4 5"/></svg>`,
+aep:`<svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 50h80v50h70V50h110M110 100v70h90v-70M200 170h90M180 100h40v-50"/><path d="M30 50h80v50h70" stroke="#f07a4f" stroke-width="3"/>${[[30,50],[110,50],[110,100],[180,100],[180,50],[290,50],[110,170],[200,170],[200,100],[290,170],[220,100],[220,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#1b2329"/>`).join('')}</svg>`,
+thermique:`<svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M70 190V100h180v90M60 100h200"/><path d="M60 92h200" stroke="#f07a4f" stroke-width="5"/><path d="M200 130h40v30h-40z"/><path d="M196 124h52" stroke="#f07a4f" stroke-width="3"/><circle cx="44" cy="50" r="14"/><path d="M64 66l20 20M104 56l14 26M150 56l-4 28" stroke="#f07a4f" stroke-dasharray="3 4"/></svg>`,
+vision:`<svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="40" y="40" width="240" height="140" rx="8"/><path d="M60 70h60v40h50M60 150h90v-30h60M200 70h60M230 70v80h30" opacity=".6"/><rect x="104" y="94" width="34" height="32" stroke="#f07a4f" stroke-width="2.4"/><rect x="236" y="130" width="38" height="34" stroke="#f07a4f" stroke-width="2.4"/></svg>`,
+mbao:`<svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M90 200V70h140v130M90 167h140M90 134h140M90 101h140M70 200h180"/><path d="M100 60l16-14h24l-16 14zM136 60l16-14h24l-16 14zM172 60l16-14h24l-16 14z" stroke="#f07a4f" stroke-width="2"/>${[0,1,2,3].map(i=>`<rect x="104" y="${172-i*33}" width="22" height="18"/><rect x="194" y="${172-i*33}" width="22" height="18"/>`).join('')}<circle cx="282" cy="44" r="10"/></svg>`
+};
+const P=[
+{id:'beton',cat:'Structure',t:'Maison de 300 m² en béton armé',d:'En cours',ctx:'Projet de béton armé · DIT, ESP Dakar',s:'Dimensionnement d\'une structure en béton armé, de la descente de charges au ferraillage.',k:[['300 m²','surface'],['EC2','Eurocode 2'],['CBS + Robot','logiciels']],st:['Descente de charges sous CBS','Calcul et ferraillage sous Robot Structural Analysis selon l\'Eurocode 2','Notes de calcul des éléments les plus chargés'],tl:['CBS','Robot Structural Analysis','Eurocode 2'],note:'Projet en cours : sections et ferraillages à venir.'},
+{id:'aep',img:'ngor.jpg',cap:'Zone d\'étude à Ngor Almadies, fond OpenStreetMap (© contributeurs OpenStreetMap)',img2:'reseau.svg',cap2:'Découpage de la zone desservie en 43 mailles réparties en 2 zones (environ 20 ha), tracé sous Google Earth',cat:'Hydraulique',t:'Réseau d\'eau potable de Ngor Almadies',d:'Novembre 2026',ctx:'Projet AEP · DIT, ESP Dakar',s:'Réseau d\'adduction d\'eau potable d\'un quartier de Dakar, horizon 2050, à partir d\'une enquête de terrain.',k:[['146','conduites'],['9,9 km','de réseau'],['4 631','habitants en 2050'],['29,1 L/s','débit de dimensionnement']],st:['Enquête de consommation auprès de plus de 30 ménages','Intégration de 7 équipements publics','Dimensionnement de 146 conduites et 104 nœuds sous EPANET','Pressions de 10 à 30 mCE, vitesses de 0,4 à 3 m/s'],tl:['EPANET','Enquête de terrain','Excel']},
+{id:'thermique',cat:'Énergie',t:'Thermique d\'un bureau de 60 m²',d:'Avril 2026',ctx:'Thermique du bâtiment · réalisé en binôme',s:'Surchauffes, ventilation et réduction des charges de climatisation d\'un bâtiment de bureaux à Dakar.',k:[['60 m²','bureaux'],['0,70 → 0,35','U toiture (W/m²·K)'],['−50 %','de consommation']],st:['Enveloppe : U murs 2,38, U toiture 0,70, U plancher 2,63 W/m²·K','Surchauffes et ventilation (0,5 vol/h, soit 90 m³/h)','10 cm d\'isolant en toiture et auvent au-dessus des baies','Comparaison des rendements de climatisation EER 1 et 2'],tl:['Batipei'],bars:[['EER = 1',100,'19,4 MWh/an'],['EER = 2',50,'9,7 MWh/an',1]],note:'Projet réalisé en binôme.'},
+{id:'vision',cat:'Numérique',t:'Détection de défauts par vision par ordinateur',d:'Mai 2025 · 16/20',ctx:'Projet de fin de licence · Faculté des Sciences Dhar El Mahraz, Fès',s:'Modèle YOLOv8 d\'inspection de circuits imprimés, avec une piste vers la détection de fissures dans le béton.',k:[['3 228','images'],['3','classes de défauts'],['0,98','score F1'],['0,994','mAP@0,5']],st:['Jeu de 3 228 images, 3 classes : morsure de souris, court-circuit, trou manquant','Entraînement et évaluation d\'un modèle YOLOv8 en Python','Piste d\'application : détection de fissures dans les ouvrages en béton'],tl:['Python','YOLOv8'],bars:[['mAP@0,5',99.4,'0,994',1],['mAP@0,5:0,95',89.4,'0,894'],['Score F1',98,'0,98',1]]},
+{id:'mbao',cat:'Projet personnel',t:'Maison familiale R+3 à Mbao',d:'En cours',ctx:'Projet personnel',s:'De la maquette Revit au calcul de structure, avec l\'apport du solaire en toiture.',k:[['R+3','quatre niveaux'],['Revit','maquette BIM'],['RETScreen','étude solaire']],st:['Maquette numérique sous Revit','Pré-dimensionnement de la structure en béton armé','Étude RETScreen d\'une installation solaire en toiture'],tl:['Revit','RETScreen','Robot Structural Analysis'],note:'Projet en cours : plans et résultats à venir.'}
+];
+const T=document.getElementById('track');
+T.innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}"><div class="art">${p.img?`<img src="${p.img}" alt="Plan du quartier de Ngor Almadies" loading="lazy">`:ic[p.id]}</div><div class="cb"><small>${p.cat} · ${p.d}</small><h3>${p.t}</h3><p>${p.s}</p></div></button>`).join('');
+const slide=d=>T.scrollBy({left:d*(T.querySelector('.card').offsetWidth+20),behavior:'smooth'});
+document.getElementById('pl').onclick=()=>slide(-1);document.getElementById('pr').onclick=()=>slide(1);
+const pv=document.getElementById('pv'),sh=document.getElementById('sheet'),D=document.getElementById('det');
+let cur=-1,back=null;
+function show(i){cur=i;const p=P[i];
+D.innerHTML=`${p.img?`<figure class="dimg"><img src="${p.img}" alt="Plan du quartier de Ngor Almadies avec ses voies et équipements"><figcaption>${p.cap}</figcaption></figure>`:`<div class="dart">${ic[p.id]}</div>`}<div class="db"><small>${p.cat} · ${p.d}</small><h2 id="dt">${p.t}</h2><p class="lead">${p.ctx}. ${p.s}</p><div class="kpi">${p.k.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>${p.img2?`<h3>Découpage du réseau</h3><figure class="fig"><img src="${p.img2}" alt="Plan des 43 mailles du réseau d\'eau de Ngor Almadies, zone 1 côté mer et zone 2, autour du stade de Ngor" loading="lazy"><figcaption>${p.cap2}</figcaption></figure>`:''}${p.bars?`<h3>Résultats</h3>${p.bars.map(b=>`<div class="br"><span>${b[0]}</span><div class="t"><i class="${b[3]?'a':''}" data-w="${b[1]}"></i></div><b>${b[2]}</b></div>`).join('')}`:''}<h3>Démarche</h3><ul>${p.st.map(s=>`<li>${s}</li>`).join('')}</ul><h3>Outils</h3><div class="tl">${p.tl.map(t=>`<i>${t}</i>`).join('')}</div>${p.note?`<p class="note">${p.note}</p>`:''}</div>`;
+sh.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>D.querySelectorAll('.br i').forEach(x=>x.style.width=x.dataset.w+'%')));}
+function open(i){if(cur<0)back=document.activeElement;show(i);pv.classList.add('open');pv.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(()=>sh.focus(),80);}
+function close(){pv.classList.remove('open');pv.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';cur=-1;if(back)back.focus();}
+T.onclick=e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)};
+document.getElementById('cl').onclick=close;document.getElementById('veil').onclick=close;
+const step=d=>show((cur+d+P.length)%P.length);
+document.getElementById('dp').onclick=()=>step(-1);document.getElementById('dn').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key=='Escape')close();if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
+const secs=[...document.querySelectorAll('.pg')],dots=[...document.querySelectorAll('.dots a')];
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');const i=secs.indexOf(x.target);dots.forEach((d,j)=>d.classList.toggle('cur',j==i))}}),{threshold:.5});
+secs.forEach(s=>io.observe(s));
+const pr=document.getElementById('prog');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pr.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+}
+</script>
+</body>
+</html>
